@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A premium, aesthetic, and interactive personal productivity hub featuring a Pomodoro timer, ambient sound generator, task manager, and local weather.">
+    <title>Aura - Personal Focus & Productivity Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <!-- Background Ambient Gradients -->
+    <div class="ambient-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <h1 class="logo-text">AURA</h1>
+            </div>
+            <div class="header-right">
+                <div id="weather-widget" class="weather-mini">
+                    <span id="weather-temp">--°C</span>
+                    <span id="weather-desc">Loading...</span>
+                    <i id="weather-icon" class="fa-solid fa-cloud-sun"></i>
+                </div>
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Grid -->
+        <main class="dashboard-grid">
+            
+            <!-- Welcome & Time Widget -->
+            <section class="grid-card welcome-card" id="welcome-section">
+                <div class="welcome-content">
+                    <span class="date-string" id="current-date">Wednesday, July 15</span>
+                    <h2 class="greeting-text" id="greeting">Good afternoon, Innovator</h2>
+                    <p class="quote-text" id="quote">"Simplicity is the ultimate sophistication."</p>
+                    <span class="quote-author" id="quote-author">— Leonardo da Vinci</span>
+                </div>
+                <div class="clock-display">
+                    <div class="time-main" id="digital-clock">15:07</div>
+                    <div class="time-sec-ampm">
+                        <span id="clock-ampm">PM</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Focus / Pomodoro Timer Widget -->
+            <section class="grid-card timer-card" id="timer-section">
+                <div class="card-header">
+                    <h3>Focus Session</h3>
+                    <div class="timer-modes">
+                        <button class="mode-btn active" data-mode="focus">Focus</button>
+                        <button class="mode-btn" data-mode="shortBreak">Short Break</button>
+                        <button class="mode-btn" data-mode="longBreak">Long Break</button>
+                    </div>
+                </div>
+                <div class="timer-body">
+                    <div class="radial-timer">
+                        <svg class="progress-ring" width="220" height="220">
+                            <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.05)" stroke-width="8" fill="transparent" r="95" cx="110" cy="110"/>
+                            <circle class="progress-ring__circle" stroke="var(--accent-color)" stroke-width="8" fill="transparent" r="95" cx="110" cy="110"/>
+                        </svg>
+                        <div class="timer-text" id="timer-display">25:00</div>
+                    </div>
+                    <div class="timer-controls">
+                        <button id="timer-start" class="btn btn-primary" aria-label="Start Timer">
+                            <i class="fa-solid fa-play"></i> Start
+                        </button>
+                        <button id="timer-reset" class="btn btn-secondary" aria-label="Reset Timer">
+                            <i class="fa-solid fa-rotate-left"></i> Reset
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ambient Sound Machine Widget -->
+            <section class="grid-card ambient-card" id="ambient-section">
+                <div class="card-header">
+                    <h3>Ambient Sounds</h3>
+                    <p class="card-subtitle">Synthesized background audio to block out distractions</p>
+                </div>
+                <div class="ambient-grid">
+                    <div class="sound-control-card" data-sound="rain">
+                        <div class="sound-icon"><i class="fa-solid fa-cloud-showers-heavy"></i></div>
+                        <div class="sound-info">
+                            <span class="sound-name">Cosmic Rain</span>
+                            <div class="slider-container">
+                                <i class="fa-solid fa-volume-low"></i>
+                                <input type="range" min="0" max="100" value="0" class="volume-slider" aria-label="Rain volume">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </div>
+                        </div>
+                        <button class="sound-toggle-btn" aria-label="Toggle Rain Sound"><i class="fa-solid fa-play"></i></button>
+                    </div>
+
+                    <div class="sound-control-card" data-sound="waves">
+                        <div class="sound-icon"><i class="fa-solid fa-water"></i></div>
+                        <div class="sound-info">
+                            <span class="sound-name">Deep Ocean Waves</span>
+                            <div class="slider-container">
+                                <i class="fa-solid fa-volume-low"></i>
+                                <input type="range" min="0" max="100" value="0" class="volume-slider" aria-label="Waves volume">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </div>
+                        </div>
+                        <button class="sound-toggle-btn" aria-label="Toggle Waves Sound"><i class="fa-solid fa-play"></i></button>
+                    </div>
+
+                    <div class="sound-control-card" data-sound="binaural">
+                        <div class="sound-icon"><i class="fa-solid fa-brain"></i></div>
+                        <div class="sound-info">
+                            <span class="sound-name">Binaural Focus Beat</span>
+                            <div class="slider-container">
+                                <i class="fa-solid fa-volume-low"></i>
+                                <input type="range" min="0" max="100" value="0" class="volume-slider" aria-label="Binaural beats volume">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </div>
+                        </div>
+                        <button class="sound-toggle-btn" aria-label="Toggle Binaural Beats"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Task Focus Flow Widget (To-do List) -->
+            <section class="grid-card task-card" id="task-section">
+                <div class="card-header">
+                    <h3>Focus Intentions</h3>
+                    <span id="task-counter" class="badge">0 tasks</span>
+                </div>
+                <div class="task-input-container">
+                    <input type="text" id="task-input" placeholder="What is your next focus target?" aria-label="New task input">
+                    <button id="add-task-btn" class="icon-btn-add" aria-label="Add task"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div class="task-list-wrapper">
+                    <ul id="task-list" class="task-list">
+                        <!-- Dynamic items -->
+                    </ul>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="app-footer">
+            <p>Designed with absolute precision &bull; Aura Hub &copy; 2026</p>
+        </footer>
+    </div>
+
+    <!-- Script file -->
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Local environment and tool state
+.claude/
+.gemini/
+*.log
+
+# Editor configs
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
